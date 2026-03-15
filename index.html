@@ -33,15 +33,13 @@
     <header
         class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-50 shadow-lg backdrop-blur-sm bg-opacity-90 dark:bg-opacity-90">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center gap-3">
-            <div class="flex items-center gap-3">
+                <div class="flex items-center gap-3">
                 <div
-                    class="w-10 h-10 bg-gradient-to-br from-primary to-secondary rounded-xl flex items-center justify-center shadow-lg">
-                    <span class="text-white font-bold text-lg">T</span>
+                    class="w-10 h-10 bg-gradient-to-br from-blue-500 via-purple-500 to-pink-500 rounded-xl flex items-center justify-center shadow-lg">
+                    <span class="text-white font-bold text-lg" style="background: linear-gradient(135deg, #fff 0%, #fff 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">T</span>
                 </div>
                 <div>
-                    <h1 class="text-lg sm:text-xl font-bold text-slate-800 dark:text-slate-100 tracking-tight">Telecom
-                        Impact</h1>
-                    <span class="text-xs text-slate-500 dark:text-slate-400 hidden sm:inline">PRO v4 (Local)</span>
+                    <h1 class="text-lg sm:text-xl font-bold text-slate-800 dark:text-slate-100 tracking-tight">Telecom Impact</h1>
                 </div>
             </div>
 
@@ -89,8 +87,6 @@
                     data-tab="simulacao">Simulação</button>
                 <button class="tab-btn px-4 py-2.5 rounded-lg text-sm font-medium transition-all whitespace-nowrap"
                     data-tab="diagrama">Diagrama</button>
-                <button class="tab-btn px-4 py-2.5 rounded-lg text-sm font-medium transition-all whitespace-nowrap"
-                    data-tab="ativos">Ativos</button>
             </div>
         </div>
     </nav>
@@ -139,6 +135,30 @@
                     </select>
                     <button class="btn-ui btn-primary" id="f-aplicar">Aplicar</button>
                     <button class="btn-ui" id="f-limpar">Limpar</button>
+                </div>
+            </div>
+
+            <!-- Status Cards -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-4 mt-4">
+                <div id="card-total" class="status-card bg-gradient-to-br from-slate-600 to-slate-700 text-white p-2 sm:p-4 rounded-xl shadow-lg cursor-pointer hover:scale-105 transition-transform">
+                    <div class="text-xl sm:text-3xl font-bold" id="count-total">0</div>
+                    <div class="text-xs sm:text-sm opacity-90">Total</div>
+                </div>
+                <div id="card-sem-interrupcao" class="status-card bg-gradient-to-br from-emerald-500 to-teal-600 text-white p-2 sm:p-4 rounded-xl shadow-lg cursor-pointer hover:scale-105 transition-transform">
+                    <div class="text-xl sm:text-3xl font-bold" id="count-sem-interrupcao">0</div>
+                    <div class="text-xs sm:text-sm opacity-90">Sem Interrupção</div>
+                </div>
+                <div id="card-com-interrupcao" class="status-card bg-gradient-to-br from-amber-500 to-orange-500 text-white p-2 sm:p-4 rounded-xl shadow-lg cursor-pointer hover:scale-105 transition-transform">
+                    <div class="text-xl sm:text-3xl font-bold" id="count-com-interrupcao">0</div>
+                    <div class="text-xs sm:text-sm opacity-90">Com Interrupção</div>
+                </div>
+                <div id="card-interrupcao-imediata" class="status-card bg-gradient-to-br from-red-500 to-rose-600 text-white p-2 sm:p-4 rounded-xl shadow-lg cursor-pointer hover:scale-105 transition-transform">
+                    <div class="text-xl sm:text-3xl font-bold" id="count-interrupcao-imediata">0</div>
+                    <div class="text-xs sm:text-sm opacity-90">Interrupção Imediata</div>
+                </div>
+                <div id="card-dados-incompletos" class="status-card bg-gradient-to-br from-pink-500 to-red-500 text-white p-2 sm:p-4 rounded-xl shadow-lg cursor-pointer hover:scale-105 transition-transform col-span-2 sm:col-span-4">
+                    <div class="text-xl sm:text-3xl font-bold" id="count-dados-incompletos">0</div>
+                    <div class="text-xs sm:text-sm opacity-90">Dados Incompletos (LT/SF/TF)</div>
                 </div>
             </div>
 
@@ -203,7 +223,10 @@
                 <!-- Checklists -->
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
                     <fieldset id="fs-trafos">
-                        <legend>Trafos</legend>
+                        <legend class="flex items-center gap-2">
+                            <span>Trafos</span>
+                            <button id="btn-edit-trafos" class="admin-only hidden text-xs bg-blue-500 text-white px-2 py-1 rounded hover:bg-blue-600">✏️ Editar</button>
+                        </legend>
                         <div id="s-trafos" class="checklist"></div>
                         <div class="flex gap-2 mt-3">
                             <button class="btn-ui text-xs flex-1" id="t-all">Todos</button>
@@ -211,12 +234,28 @@
                         </div>
                     </fieldset>
                     <fieldset id="fs-chaves">
-                        <legend>Chaves SF</legend>
+                        <legend class="flex items-center gap-2">
+                            <span>Chaves SF</span>
+                            <button id="btn-edit-chaves" class="admin-only hidden text-xs bg-blue-500 text-white px-2 py-1 rounded hover:bg-blue-600">✏️ Editar</button>
+                        </legend>
                         <div id="s-chaves" class="checklist"></div>
                         <div class="flex gap-2 mt-3">
                             <button class="btn-ui text-xs flex-1" id="c-all">Todos</button>
                             <button class="btn-ui text-xs flex-1" id="c-none">Nenhum</button>
                         </div>
+                    </fieldset>
+                    <fieldset id="fs-linhas">
+                        <legend class="flex items-center gap-2">
+                            <span>Linhas</span>
+                            <button id="btn-edit-linhas" class="admin-only hidden text-xs bg-blue-500 text-white px-2 py-1 rounded hover:bg-blue-600">✏️ Editar</button>
+                        </legend>
+                        <div id="s-linhas" class="checklist"></div>
+                        <div class="flex gap-2 mt-3">
+                            <button class="btn-ui text-xs flex-1" id="l-all">Todos</button>
+                            <button class="btn-ui text-xs flex-1" id="l-none">Nenhum</button>
+                        </div>
+                    </fieldset>
+                </div>
                     </fieldset>
                     <fieldset id="fs-linhas">
                         <legend>Linhas</legend>
@@ -226,6 +265,22 @@
                             <button class="btn-ui text-xs flex-1" id="l-none">Nenhum</button>
                         </div>
                     </fieldset>
+                </div>
+
+                <!-- Admin: Adicionar novo item -->
+                <div id="admin-add-item" class="admin-only hidden">
+                    <div class="bg-purple-50 dark:bg-purple-900/20 rounded-lg p-4 mb-4 border border-purple-200 dark:border-purple-800">
+                        <h4 class="text-sm font-semibold text-purple-700 dark:text-purple-300 mb-3">➕ Adicionar Novo Item (Admin)</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                            <select id="add-item-type" class="input-ui">
+                                <option value="trafo">Trafo</option>
+                                <option value="chave">Chave SF</option>
+                                <option value="linha">Linha</option>
+                            </select>
+                            <input id="add-item-id" type="text" placeholder="Ex: TF-1120KN-999" class="input-ui flex-1 sm:col-span-2">
+                            <button id="btn-add-item" class="btn-ui btn-primary">Adicionar</button>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Action Buttons -->
@@ -286,7 +341,7 @@
 
                 <div
                     class="bg-slate-100 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-2 mb-4 overflow-x-auto">
-                    <svg id="diag" width="100%" height="560" viewBox="0 0 1200 560"
+                    <svg id="diag" width="100%" height="1400" viewBox="0 0 1200 1400"
                         preserveAspectRatio="xMidYMid meet"></svg>
                 </div>
 
@@ -494,9 +549,9 @@
             font-weight: 500;
             cursor: pointer;
             transition: all 0.2s ease;
-            background: #f1f5f9;
+            background: #f8fafc;
             color: #475569;
-            border-color: #e2e8f0;
+            border-color: #cbd5e1;
         }
 
         .dark .btn-ui {
@@ -508,21 +563,23 @@
         .btn-ui:hover {
             transform: translateY(-1px);
             background: #e2e8f0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
         }
 
         .dark .btn-ui:hover {
             background: #334155;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
         }
 
         .btn-ui.btn-primary {
-            background: #3b82f6;
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
             color: white;
             border: none;
             box-shadow: 0 4px 14px rgba(59, 130, 246, 0.3);
         }
 
         .btn-ui.btn-primary:hover {
-            background: #2563eb;
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
             box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
         }
 
