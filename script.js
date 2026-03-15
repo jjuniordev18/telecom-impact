@@ -243,6 +243,9 @@ function refreshRoleUI() {
         btnNovoH.style.display = 'none';
         adminEls.forEach(el => el.style.display = 'none');
     }
+    
+    // Re-renderizar a lista para atualizar os botões de admin nos cartões
+    renderList(SEED);
 }
 
 // ================== TEMA ==================
@@ -472,11 +475,33 @@ function renderCard(a) {
     `;
 
     if (ROLE === 'admin') {
-        const btn = document.createElement('button');
-        btn.textContent = 'Editar';
-        btn.className = 'btn-ui btn-primary text-xs mt-3 w-full';
-        btn.addEventListener('click', () => openForm('edit', a.id));
-        card.appendChild(btn);
+        const adminBtns = document.createElement('div');
+        adminBtns.className = 'mt-4 space-y-2';
+        
+        const btnEdit = document.createElement('button');
+        btnEdit.textContent = 'Editar';
+        btnEdit.className = 'btn-ui btn-primary text-xs w-full';
+        btnEdit.addEventListener('click', () => openForm('edit', a.id));
+        adminBtns.appendChild(btnEdit);
+
+        const btnDelete = document.createElement('button');
+        btnDelete.textContent = 'Excluir';
+        btnDelete.className = 'btn-ui text-xs w-full';
+        btnDelete.style.backgroundColor = '#ef4444';
+        btnDelete.style.color = 'white';
+        btnDelete.style.border = 'none';
+        btnDelete.addEventListener('click', () => {
+            if (confirm(`Tem certeza que deseja excluir o ativo "${a.nomeAtivo}"?`)) {
+                const idx = SEED.findIndex(x => x.id === a.id);
+                if (idx >= 0) {
+                    SEED.splice(idx, 1);
+                    renderList(SEED);
+                    renderDiagram();
+                }
+            }
+        });
+        adminBtns.appendChild(btnDelete);
+        card.appendChild(adminBtns);
     }
 
     return card;
@@ -765,12 +790,14 @@ function openForm(mode = 'new', id = null) {
     }
 
     modal.classList.remove('hidden');
+    modal.style.display = 'flex';
     modal.setAttribute('aria-hidden', 'false');
 }
 
 function closeForm() {
     const modal = document.getElementById('modal');
     modal.classList.add('hidden');
+    modal.style.display = 'none';
     modal.setAttribute('aria-hidden', 'true');
 }
 
@@ -966,8 +993,12 @@ document.addEventListener('DOMContentLoaded', () => {
     // Admin
     document.getElementById('btn-admin').addEventListener('click', () => {
         const p = prompt('Senha admin:');
-        if (p && ADMIN_PASSWORDS.includes(p)) setRole('admin');
-        else alert('Senha inválida.');
+        if (p && ADMIN_PASSWORDS.includes(p)) {
+            setRole('admin');
+            alert('Login efetuado com sucesso!');
+        } else {
+            alert('Senha inválida.');
+        }
     });
     document.getElementById('btn-logout').addEventListener('click', () => setRole('viewer'));
     document.getElementById('btn-novo-ativo-header').addEventListener('click', () => openForm('new'));
@@ -976,7 +1007,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const form = document.getElementById('form-ativo');
     form.addEventListener('submit', saveForm);
     document.getElementById('form-close').addEventListener('click', closeForm);
-    document.getElementById('form-cancel').addEventListener('click', closeForm);
+    document.getElementById('form-cancel').addEventListener('click', () => {
+        if (confirm('Tem certeza que deseja cancelar? As alterações não salvas serão perdidas.')) {
+            closeForm();
+        }
+    });
 
     // Settings Modal
     document.getElementById('btn-settings').addEventListener('click', () => {
