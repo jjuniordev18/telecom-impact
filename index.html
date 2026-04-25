@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-<!-- Update to fix modal and buttons -->
 <html lang="pt-BR" class="dark">
 
 <head>
@@ -34,9 +33,8 @@
         class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-50 shadow-lg backdrop-blur-sm bg-opacity-90 dark:bg-opacity-90">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center gap-3">
                 <div class="flex items-center gap-3">
-                <div
-                    class="w-10 h-10 bg-gradient-to-br from-blue-500 via-purple-500 to-pink-500 rounded-xl flex items-center justify-center shadow-lg">
-                    <span class="text-white font-bold text-lg" style="background: linear-gradient(135deg, #fff 0%, #fff 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">T</span>
+                <div class="logo-box w-10 h-10 rounded-xl flex items-center justify-center shadow-lg">
+                    <span class="logo-letter text-white font-bold text-lg">T</span>
                 </div>
                 <div>
                     <h1 class="text-lg sm:text-xl font-bold text-slate-800 dark:text-slate-100 tracking-tight">Telecom Impact</h1>
@@ -45,10 +43,30 @@
 
             <div class="flex-1"></div>
 
+            <!-- Widget Relógio + Clima -->
+            <div class="hidden md:flex items-center gap-4 px-3 py-1.5 bg-slate-50 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700">
+                <div class="text-right">
+                    <div id="clock-time" class="text-lg font-bold text-slate-800 dark:text-slate-100 font-mono leading-tight">00:00:00</div>
+                    <div id="clock-date" class="text-xs text-slate-500 dark:text-slate-400">--/--/----</div>
+                </div>
+                <div class="w-px h-8 bg-slate-200 dark:bg-slate-700"></div>
+                <div class="flex items-center gap-2">
+                    <span id="weather-icon" class="text-2xl">🌤️</span>
+                    <div>
+                        <div id="weather-temp" class="text-sm font-bold text-slate-800 dark:text-slate-100 leading-tight">--°C</div>
+                        <div id="weather-desc" class="text-xs text-slate-500 dark:text-slate-400">Carregando...</div>
+                    </div>
+                </div>
+            </div>
+
             <div class="flex flex-wrap items-center gap-2">
-                <button id="btn-theme" class="btn-ui">
-                    <span class="hidden sm:inline">🌓</span>
-                    <span class="text-xs sm:text-sm">Tema</span>
+                <button id="btn-theme" class="btn-ui btn-icon" title="Alternar tema">
+                    <svg id="icon-sun" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                    </svg>
+                    <svg id="icon-moon" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                    </svg>
                 </button>
                 <button id="btn-export" class="btn-ui hidden sm:inline-flex">
                     <span>📤</span>
@@ -59,9 +77,11 @@
                     <span class="text-xs sm:text-sm hidden sm:inline">Importar</span>
                     <input id="file-import" type="file" accept="application/json" class="hidden" />
                 </label>
-                <button id="btn-settings" class="btn-ui">
-                    <span>⚙️</span>
-                    <span class="text-xs sm:text-sm hidden sm:inline">Config</span>
+                <button id="btn-settings" class="btn-ui btn-icon" title="Configurações">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                    </svg>
                 </button>
                 <button id="btn-novo-ativo-header" class="btn-ui btn-primary admin-only hidden">
                     <span>➕</span>
@@ -79,14 +99,23 @@
     <!-- Navigation Tabs -->
     <nav class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6">
-            <div class="flex gap-1 overflow-x-auto py-2">
+            <div class="flex gap-2 overflow-x-auto py-2">
                 <button
-                    class="tab-btn active px-4 py-2.5 rounded-lg text-sm font-medium transition-all whitespace-nowrap"
-                    data-tab="visao">Visão Geral</button>
-                <button class="tab-btn px-4 py-2.5 rounded-lg text-sm font-medium transition-all whitespace-nowrap"
-                    data-tab="simulacao">Simulação</button>
-                <button class="tab-btn px-4 py-2.5 rounded-lg text-sm font-medium transition-all whitespace-nowrap"
-                    data-tab="diagrama">Diagrama</button>
+                    class="tab-btn active px-5 py-2.5 rounded-xl text-sm font-medium transition-all whitespace-nowrap flex items-center gap-2"
+                    data-tab="visao">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-4 0h4"/></svg>
+                    Visão Geral
+                </button>
+                <button class="tab-btn px-5 py-2.5 rounded-xl text-sm font-medium transition-all whitespace-nowrap flex items-center gap-2"
+                    data-tab="simulacao">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    Simulação
+                </button>
+                <button class="tab-btn px-5 py-2.5 rounded-xl text-sm font-medium transition-all whitespace-nowrap flex items-center gap-2"
+                    data-tab="diagrama">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                    Diagrama
+                </button>
             </div>
         </div>
     </nav>
@@ -97,7 +126,7 @@
         <section id="tab-visao" class="tab-panel active animate-fade-in">
             <!-- Legend -->
             <div
-                class="bg-white dark:bg-slate-900 rounded-xl shadow-lg p-4 border border-slate-200 dark:border-slate-800">
+                class="legend-box bg-white dark:bg-slate-900 rounded-xl shadow-lg p-4 border border-slate-200 dark:border-slate-800">
                 <div class="flex flex-wrap items-center gap-4">
                     <strong class="text-sm text-slate-600 dark:text-slate-400">Estados operacionais:</strong>
                     <span class="flex items-center gap-2 text-xs"><span
@@ -201,70 +230,57 @@
                     </div>
                 </div>
 
-                <!-- Enable Toggles -->
-                <div class="flex flex-wrap gap-4 mb-4">
-                    <label class="flex items-center gap-2 text-sm cursor-pointer">
-                        <input type="checkbox" id="t-enable" checked
-                            class="w-4 h-4 rounded border-slate-300 dark:border-slate-600 text-primary focus:ring-primary">
-                        <span class="text-slate-700 dark:text-slate-300">Trafo</span>
-                    </label>
-                    <label class="flex items-center gap-2 text-sm cursor-pointer">
-                        <input type="checkbox" id="c-enable" checked
-                            class="w-4 h-4 rounded border-slate-300 dark:border-slate-600 text-primary focus:ring-primary">
-                        <span class="text-slate-700 dark:text-slate-300">Chave SF</span>
-                    </label>
-                    <label class="flex items-center gap-2 text-sm cursor-pointer">
-                        <input type="checkbox" id="l-enable" checked
-                            class="w-4 h-4 rounded border-slate-300 dark:border-slate-600 text-primary focus:ring-primary">
-                        <span class="text-slate-700 dark:text-slate-300">Linha</span>
-                    </label>
-                </div>
-
-                <!-- Checklists -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
-                    <fieldset id="fs-trafos">
-                        <legend class="flex items-center gap-2">
-                            <span>Trafos</span>
-                            <button id="btn-edit-trafos" class="admin-only hidden text-xs bg-blue-500 text-white px-2 py-1 rounded hover:bg-blue-600">✏️ Editar</button>
-                        </legend>
-                        <div id="s-trafos" class="checklist"></div>
-                        <div class="flex gap-2 mt-3">
-                            <button class="btn-ui text-xs flex-1" id="t-all">Todos</button>
-                            <button class="btn-ui text-xs flex-1" id="t-none">Nenhum</button>
-                        </div>
-                    </fieldset>
-                    <fieldset id="fs-chaves">
-                        <legend class="flex items-center gap-2">
-                            <span>Chaves SF</span>
-                            <button id="btn-edit-chaves" class="admin-only hidden text-xs bg-blue-500 text-white px-2 py-1 rounded hover:bg-blue-600">✏️ Editar</button>
-                        </legend>
-                        <div id="s-chaves" class="checklist"></div>
-                        <div class="flex gap-2 mt-3">
-                            <button class="btn-ui text-xs flex-1" id="c-all">Todos</button>
-                            <button class="btn-ui text-xs flex-1" id="c-none">Nenhum</button>
-                        </div>
-                    </fieldset>
-                    <fieldset id="fs-linhas">
-                        <legend class="flex items-center gap-2">
-                            <span>Linhas</span>
-                            <button id="btn-edit-linhas" class="admin-only hidden text-xs bg-blue-500 text-white px-2 py-1 rounded hover:bg-blue-600">✏️ Editar</button>
-                        </legend>
-                        <div id="s-linhas" class="checklist"></div>
-                        <div class="flex gap-2 mt-3">
-                            <button class="btn-ui text-xs flex-1" id="l-all">Todos</button>
-                            <button class="btn-ui text-xs flex-1" id="l-none">Nenhum</button>
-                        </div>
-                    </fieldset>
-                </div>
-                    </fieldset>
-                    <fieldset id="fs-linhas">
-                        <legend>Linhas</legend>
-                        <div id="s-linhas" class="checklist"></div>
-                        <div class="flex gap-2 mt-3">
-                            <button class="btn-ui text-xs flex-1" id="l-all">Todos</button>
-                            <button class="btn-ui text-xs flex-1" id="l-none">Nenhum</button>
-                        </div>
-                    </fieldset>
+                <!-- Checklists e Toggles -->
+                <div class="space-y-4 mb-4">
+                    <div class="flex flex-wrap items-center gap-4 mb-2">
+                        <label class="flex items-center gap-2 text-sm cursor-pointer bg-blue-50 dark:bg-blue-900/20 px-3 py-1.5 rounded-lg border border-blue-200 dark:border-blue-800">
+                            <input type="checkbox" id="t-enable" checked class="w-4 h-4 rounded text-primary focus:ring-primary">
+                            <span class="text-slate-700 dark:text-slate-300 font-medium">Trafo</span>
+                        </label>
+                        <label class="flex items-center gap-2 text-sm cursor-pointer bg-purple-50 dark:bg-purple-900/20 px-3 py-1.5 rounded-lg border border-purple-200 dark:border-purple-800">
+                            <input type="checkbox" id="c-enable" checked class="w-4 h-4 rounded text-primary focus:ring-primary">
+                            <span class="text-slate-700 dark:text-slate-300 font-medium">Chave SF</span>
+                        </label>
+                        <label class="flex items-center gap-2 text-sm cursor-pointer bg-teal-50 dark:bg-teal-900/20 px-3 py-1.5 rounded-lg border border-teal-200 dark:border-teal-800">
+                            <input type="checkbox" id="l-enable" checked class="w-4 h-4 rounded text-primary focus:ring-primary">
+                            <span class="text-slate-700 dark:text-slate-300 font-medium">Linha</span>
+                        </label>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <fieldset id="fs-trafos">
+                            <legend class="flex items-center gap-2">
+                                <span class="text-blue-600 dark:text-blue-400">Trafos</span>
+                                <button id="btn-edit-trafos" class="admin-only hidden text-xs bg-blue-500 text-white px-2 py-1 rounded hover:bg-blue-600">✏️ Editar</button>
+                            </legend>
+                            <div id="s-trafos" class="checklist"></div>
+                            <div class="flex gap-2 mt-3">
+                                <button class="btn-ui text-xs flex-1" id="t-all">Todos</button>
+                                <button class="btn-ui text-xs flex-1" id="t-none">Nenhum</button>
+                            </div>
+                        </fieldset>
+                        <fieldset id="fs-chaves">
+                            <legend class="flex items-center gap-2">
+                                <span class="text-purple-600 dark:text-purple-400">Chaves SF</span>
+                                <button id="btn-edit-chaves" class="admin-only hidden text-xs bg-blue-500 text-white px-2 py-1 rounded hover:bg-blue-600">✏️ Editar</button>
+                            </legend>
+                            <div id="s-chaves" class="checklist"></div>
+                            <div class="flex gap-2 mt-3">
+                                <button class="btn-ui text-xs flex-1" id="c-all">Todos</button>
+                                <button class="btn-ui text-xs flex-1" id="c-none">Nenhum</button>
+                            </div>
+                        </fieldset>
+                        <fieldset id="fs-linhas">
+                            <legend class="flex items-center gap-2">
+                                <span class="text-teal-600 dark:text-teal-400">Linhas</span>
+                                <button id="btn-edit-linhas" class="admin-only hidden text-xs bg-blue-500 text-white px-2 py-1 rounded hover:bg-blue-600">✏️ Editar</button>
+                            </legend>
+                            <div id="s-linhas" class="checklist"></div>
+                            <div class="flex gap-2 mt-3">
+                                <button class="btn-ui text-xs flex-1" id="l-all">Todos</button>
+                                <button class="btn-ui text-xs flex-1" id="l-none">Nenhum</button>
+                            </div>
+                        </fieldset>
+                    </div>
                 </div>
 
                 <!-- Admin: Adicionar novo item -->
@@ -299,32 +315,28 @@
                 </div>
 
                 <!-- Results -->
-                <div id="grp-trafos"
-                    class="bg-white dark:bg-slate-900 rounded-lg p-4 mb-4 border border-slate-200 dark:border-slate-800 hidden">
-                    <div
-                        class="flex justify-between items-center mb-3 pb-2 border-b border-slate-200 dark:border-slate-700">
-                        <strong class="text-slate-700 dark:text-slate-300">Impactados por Trafos</strong>
-                        <small id="cnt-trafos" class="text-slate-500 dark:text-slate-400">0</small>
+                <div class="space-y-4">
+                    <div id="grp-trafos" class="bg-blue-50/50 dark:bg-blue-900/10 rounded-xl p-4 border border-blue-200 dark:border-blue-800 hidden">
+                        <div class="flex justify-between items-center mb-3 pb-2 border-b border-blue-200 dark:border-blue-700">
+                            <strong class="text-blue-700 dark:text-blue-300">⚡ Impactados por Trafos</strong>
+                            <span id="cnt-trafos" class="bg-blue-500 text-white text-xs font-bold px-2.5 py-1 rounded-full">0</span>
+                        </div>
+                        <div id="s-result-t" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
                     </div>
-                    <div id="s-result-t" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
-                </div>
-                <div id="grp-chaves"
-                    class="bg-white dark:bg-slate-900 rounded-lg p-4 mb-4 border border-slate-200 dark:border-slate-800 hidden">
-                    <div
-                        class="flex justify-between items-center mb-3 pb-2 border-b border-slate-200 dark:border-slate-700">
-                        <strong class="text-slate-700 dark:text-slate-300">Impactados por Chaves SF</strong>
-                        <small id="cnt-chaves" class="text-slate-500 dark:text-slate-400">0</small>
+                    <div id="grp-chaves" class="bg-purple-50/50 dark:bg-purple-900/10 rounded-xl p-4 border border-purple-200 dark:border-purple-800 hidden">
+                        <div class="flex justify-between items-center mb-3 pb-2 border-b border-purple-200 dark:border-purple-700">
+                            <strong class="text-purple-700 dark:text-purple-300">🔌 Impactados por Chaves SF</strong>
+                            <span id="cnt-chaves" class="bg-purple-500 text-white text-xs font-bold px-2.5 py-1 rounded-full">0</span>
+                        </div>
+                        <div id="s-result-c" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
                     </div>
-                    <div id="s-result-c" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
-                </div>
-                <div id="grp-linhas"
-                    class="bg-white dark:bg-slate-900 rounded-lg p-4 mb-4 border border-slate-200 dark:border-slate-800 hidden">
-                    <div
-                        class="flex justify-between items-center mb-3 pb-2 border-b border-slate-200 dark:border-slate-700">
-                        <strong class="text-slate-700 dark:text-slate-300">Impactados por Linhas</strong>
-                        <small id="cnt-linhas" class="text-slate-500 dark:text-slate-400">0</small>
+                    <div id="grp-linhas" class="bg-teal-50/50 dark:bg-teal-900/10 rounded-xl p-4 border border-teal-200 dark:border-teal-800 hidden">
+                        <div class="flex justify-between items-center mb-3 pb-2 border-b border-teal-200 dark:border-teal-700">
+                            <strong class="text-teal-700 dark:text-teal-300">📡 Impactados por Linhas</strong>
+                            <span id="cnt-linhas" class="bg-teal-500 text-white text-xs font-bold px-2.5 py-1 rounded-full">0</span>
+                        </div>
+                        <div id="s-result-l" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
                     </div>
-                    <div id="s-result-l" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
                 </div>
             </div>
         </section>
@@ -334,6 +346,20 @@
             <div
                 class="bg-white dark:bg-slate-900 rounded-xl shadow-lg p-4 sm:p-6 border border-slate-200 dark:border-slate-800">
                 <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-2">Diagrama técnico</h3>
+                <div class="flex flex-wrap gap-4 mb-4 p-3 bg-slate-50 dark:bg-slate-800/50 rounded-lg border border-slate-200 dark:border-slate-700">
+                    <span class="flex items-center gap-2 text-xs"><span
+                            class="w-3 h-3 rounded-full bg-ok shadow-sm shadow-green-500/50"></span><span
+                            class="text-slate-600 dark:text-slate-400">Atingido: Sem interrupção</span></span>
+                    <span class="flex items-center gap-2 text-xs"><span
+                            class="w-3 h-3 rounded-full bg-warn shadow-sm shadow-amber-500/50"></span><span
+                            class="text-slate-600 dark:text-slate-400">Atingido: Interrupção</span></span>
+                    <span class="flex items-center gap-2 text-xs"><span
+                            class="w-3 h-3 rounded-full bg-danger shadow-sm shadow-red-500/50"></span><span
+                            class="text-slate-600 dark:text-slate-400">Atingido: Interrupção imediata</span></span>
+                    <span class="flex items-center gap-2 text-xs"><span
+                            class="w-3 h-3 rounded-full bg-dim"></span><span
+                            class="text-slate-600 dark:text-slate-400">Não afetado</span></span>
+                </div>
                 <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">
                     <strong class="text-primary">Dica:</strong> execute uma simulação para destacar a área afetada. Sem
                     simulação, todos aparecerão como "não afetados".
@@ -343,21 +369,6 @@
                     class="bg-slate-100 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-2 mb-4 overflow-x-auto">
                     <svg id="diag" width="100%" height="1400" viewBox="0 0 1200 1400"
                         preserveAspectRatio="xMidYMid meet"></svg>
-                </div>
-
-                <div class="flex flex-wrap gap-4">
-                    <span class="flex items-center gap-2 text-xs"><span
-                            class="w-2.5 h-2.5 rounded-full bg-ok"></span><span
-                            class="text-slate-600 dark:text-slate-400">Atingido: Sem interrupção</span></span>
-                    <span class="flex items-center gap-2 text-xs"><span
-                            class="w-2.5 h-2.5 rounded-full bg-warn"></span><span
-                            class="text-slate-600 dark:text-slate-400">Atingido: Interrupção</span></span>
-                    <span class="flex items-center gap-2 text-xs"><span
-                            class="w-2.5 h-2.5 rounded-full bg-danger"></span><span
-                            class="text-slate-600 dark:text-slate-400">Atingido: Interrupção imediata</span></span>
-                    <span class="flex items-center gap-2 text-xs"><span
-                            class="w-2.5 h-2.5 rounded-full bg-dim"></span><span
-                            class="text-slate-600 dark:text-slate-400">Não afetado</span></span>
                 </div>
             </div>
         </section>
@@ -484,48 +495,43 @@
     <!-- Modal: Configurações -->
     <div id="modal-settings" class="fixed inset-0 modal-backdrop z-50 hidden flex items-center justify-center p-4">
         <div
-            class="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto border border-slate-200 dark:border-slate-800 animate-fade-in">
+            class="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto border border-slate-200 dark:border-slate-800 animate-fade-in">
             <div
                 class="sticky top-0 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-6 py-4 flex justify-between items-center">
                 <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100">⚙️ Configurações</h3>
                 <button id="settings-close" class="btn-ui">✕</button>
             </div>
             <div class="p-6 space-y-6">
-                <!-- Imagens -->
+                <!-- Paleta de Cores -->
                 <div>
-                    <h4 class="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-3">🖼️ Imagens dos tipos</h4>
-                    <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">
-                        Você pode usar <strong>arquivos locais</strong> (mesmo diretório do HTML) ou
-                        <strong>incorporar</strong> a imagem em Base64 (fica gravado no localStorage).
-                    </p>
-                    <div id="img-config" class="space-y-4"></div>
-                </div>
-
-                <hr class="border-slate-200 dark:border-slate-800" />
-
-                <!-- Cores -->
-                <div>
-                    <h4 class="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-3">🎨 Tema e Cores</h4>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div class="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-800 rounded-lg">
-                            <span class="text-sm text-slate-600 dark:text-slate-400">Cor "Sem interrupção" (OK)</span>
-                            <input type="color" id="clr-ok" class="w-12 h-8 rounded cursor-pointer border-0" />
-                        </div>
-                        <div class="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-800 rounded-lg">
-                            <span class="text-sm text-slate-600 dark:text-slate-400">Cor "Com interrupção" (WARN)</span>
-                            <input type="color" id="clr-warn" class="w-12 h-8 rounded cursor-pointer border-0" />
-                        </div>
-                        <div class="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-800 rounded-lg">
-                            <span class="text-sm text-slate-600 dark:text-slate-400">Cor "Interrupção imediata"
-                                (DANGER)</span>
-                            <input type="color" id="clr-danger" class="w-12 h-8 rounded cursor-pointer border-0" />
-                        </div>
-                        <div class="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-800 rounded-lg">
-                            <span class="text-sm text-slate-600 dark:text-slate-400">Cor "Não afetado" (DIM)</span>
-                            <input type="color" id="clr-dim" class="w-12 h-8 rounded cursor-pointer border-0" />
-                        </div>
+                    <h4 class="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-3">🎨 Paleta de Cores</h4>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Escolha um tema de cor para o aplicativo.</p>
+                    <div class="grid grid-cols-3 gap-3" id="theme-palette">
+                        <button data-theme="blue" class="palette-btn palette-blue">
+                            <span class="palette-dot"></span>
+                            <span class="palette-label">Oceano</span>
+                        </button>
+                        <button data-theme="purple" class="palette-btn palette-purple">
+                            <span class="palette-dot"></span>
+                            <span class="palette-label">Uva</span>
+                        </button>
+                        <button data-theme="green" class="palette-btn palette-green">
+                            <span class="palette-dot"></span>
+                            <span class="palette-label">Floresta</span>
+                        </button>
+                        <button data-theme="orange" class="palette-btn palette-orange">
+                            <span class="palette-dot"></span>
+                            <span class="palette-label">Pôr do Sol</span>
+                        </button>
+                        <button data-theme="pink" class="palette-btn palette-pink">
+                            <span class="palette-dot"></span>
+                            <span class="palette-label">Rosa</span>
+                        </button>
+                        <button data-theme="cyan" class="palette-btn palette-cyan">
+                            <span class="palette-dot"></span>
+                            <span class="palette-label">Ciano</span>
+                        </button>
                     </div>
-                    <button class="btn-ui mt-4" id="btn-reset-colors">🔄 Restaurar cores padrão</button>
                 </div>
             </div>
         </div>
@@ -536,85 +542,10 @@
         class="fixed right-4 bottom-4 pointer-events-none text-white dark:text-slate-100 opacity-10 font-bold text-lg tracking-wider">
         Techart Soluções</div>
 
-    <!-- Utility Classes -->
-    <style>
-        .btn-ui {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 8px 14px;
-            border-radius: 10px;
-            border: 1px solid;
-            font-size: 14px;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            background: #f8fafc;
-            color: #475569;
-            border-color: #cbd5e1;
-        }
+    <!-- Firebase SDK v9 Compat -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
 
-        .dark .btn-ui {
-            background: #1e293b;
-            color: #cbd5e1;
-            border-color: #334155;
-        }
-
-        .btn-ui:hover {
-            transform: translateY(-1px);
-            background: #e2e8f0;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-        }
-
-        .dark .btn-ui:hover {
-            background: #334155;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-        }
-
-        .btn-ui.btn-primary {
-            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
-            color: white;
-            border: none;
-            box-shadow: 0 4px 14px rgba(59, 130, 246, 0.3);
-        }
-
-        .btn-ui.btn-primary:hover {
-            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
-        }
-
-        .btn-ui.btn-ghost {
-            background: transparent;
-            border: 1px dashed;
-        }
-
-        .dark .btn-ui.btn-ghost {
-            border-color: #475569;
-        }
-
-        .input-ui {
-            padding: 9px 12px;
-            border-radius: 10px;
-            border: 1px solid;
-            font-size: 14px;
-            background: #f1f5f9;
-            color: #1e293b;
-            border-color: #e2e8f0;
-            outline: none;
-            transition: all 0.2s ease;
-        }
-
-        .dark .input-ui {
-            background: #1e293b;
-            color: #f1f5f9;
-            border-color: #334155;
-        }
-
-        .input-ui:focus {
-            border-color: #3b82f6;
-            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
-        }
-    </style>
     <script src="script.js"></script>
 </body>
 

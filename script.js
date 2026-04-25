@@ -1,5 +1,30 @@
+// ================== FIREBASE ==================
+const firebaseConfig = {
+    apiKey: "AIzaSyD6Dn7A_ShxScNUzAdO_ISw_aKKvixUTds",
+    authDomain: "telecom-impact.firebaseapp.com",
+    databaseURL: "https://telecom-impact-default-rtdb.firebaseio.com",
+    projectId: "telecom-impact",
+    storageBucket: "telecom-impact.firebasestorage.app",
+    messagingSenderId: "946996359422",
+    appId: "1:946996359422:web:7c0071fddc8db751aeb5af",
+    measurementId: "G-99QN1PNGBV"
+};
+
+let db = null;
+let FIRESTORE_OK = false;
+
+try {
+    if (typeof firebase !== 'undefined' && firebase.initializeApp) {
+        firebase.initializeApp(firebaseConfig);
+        db = firebase.firestore();
+        FIRESTORE_OK = true;
+    }
+} catch (e) {
+    console.warn('Firebase não disponível, usando dados locais:', e);
+}
+
 // ================== DADOS ==================
-const SEED = [
+let SEED = [
     {
         "id": "ATV-001",
         "tipoAtivo": "Torre",
@@ -53,7 +78,7 @@ const SEED = [
         "escavadeirasIds": ["2007", "2009", "1002"],
         "possuiGerador": false,
         "geradorAutomatizado": false,
-        "tipoBackupEnergia": null,
+        "tipoBackupEnergia": "Bateria",
         "coords": null,
         "keys": ["chave::SF-1120KN-0620", "trafo::TF-1120KN-622"]
     },
@@ -89,7 +114,7 @@ const SEED = [
         "chaveFacaId": "SF-1120KN-1779",
         "trafoId": "TF-1120KN-689",
         "escavadeirasIds": ["0904", "0906", "0902", "0905", "0907"],
-        "possuiGerador": true,
+        "possuiGerador": false,
         "geradorAutomatizado": false,
         "tipoBackupEnergia": "Bateria",
         "coords": null,
@@ -148,7 +173,7 @@ const SEED = [
         "escavadeirasIds": null,
         "possuiGerador": false,
         "geradorAutomatizado": true,
-        "tipoBackupEnergia": null,
+        "tipoBackupEnergia": "Bateria",
         "coords": null,
         "keys": ["chave::SF-0617 / 0053", "trafo::TF-1120KN-617"]
     },
@@ -236,13 +261,13 @@ const SEED = [
         "denominacao": "TORRE N5CCI",
         "localInstalacao": "FECJ-APD-TEL-REDTI-AB_15-TORRE015",
         "inMina": true,
-        "nomeMina": "N5E",
+        "nomeMina": "N5S",
         "linhaId": "LT2020",
         "chaveFacaId": "SF-1120KN-0077",
         "trafoId": "TF-1120KN-083",
         "escavadeirasIds": null,
         "possuiGerador": true,
-        "geradorAutomatizado": false,
+        "geradorAutomatizado": true,
         "tipoBackupEnergia": null,
         "coords": null,
         "keys": ["linha::LT2020", "chave::SF-1120KN-0077", "trafo::TF-1120KN-083"]
@@ -262,7 +287,7 @@ const SEED = [
         "escavadeirasIds": null,
         "possuiGerador": false,
         "geradorAutomatizado": false,
-        "tipoBackupEnergia": null,
+        "tipoBackupEnergia": "Bateria",
         "coords": null,
         "keys": []
     },
@@ -318,7 +343,7 @@ const SEED = [
         "trafoId": "TF-1120KN-543",
         "escavadeirasIds": ["0903", "0901"],
         "possuiGerador": true,
-        "geradorAutomatizado": false,
+        "geradorAutomatizado": true,
         "tipoBackupEnergia": null,
         "coords": null,
         "keys": ["chave::SF-1120KN-0599", "trafo::TF-1120KN-543"]
@@ -357,14 +382,14 @@ const SEED = [
         "escavadeirasIds": null,
         "possuiGerador": false,
         "geradorAutomatizado": false,
-        "tipoBackupEnergia": null,
+        "tipoBackupEnergia": "Bateria",
         "coords": null,
         "keys": ["linha::LT2010"]
     },
     {
         "id": "ATV-026",
         "tipoAtivo": "SKID",
-        "nomeAtivo": "SUL COW 03",
+        "nomeAtivo": "COW SUL 03",
         "tag": "TRV71_PA",
         "denominacao": "SKID SUL COW 03",
         "localInstalacao": "FECJ-APD-TEL-SKD-CKS_SKID005-TW001",
@@ -376,7 +401,7 @@ const SEED = [
         "escavadeirasIds": ["2006", "2008"],
         "possuiGerador": true,
         "geradorAutomatizado": false,
-        "tipoBackupEnergia": null,
+        "tipoBackupEnergia": "Bateria",
         "coords": null,
         "keys": ["trafo::TF-1120KN-466"]
     },
@@ -395,7 +420,7 @@ const SEED = [
         "escavadeirasIds": ["0904", "0906", "0902", "0905", "0907"],
         "possuiGerador": true,
         "geradorAutomatizado": false,
-        "tipoBackupEnergia": null,
+        "tipoBackupEnergia": "Bateria",
         "coords": null,
         "keys": ["linha::LT2010", "chave::SF-1120KN-1864 / 0807", "trafo::TF-1120KN-617"]
     },
@@ -414,7 +439,7 @@ const SEED = [
         "escavadeirasIds": ["0904", "0906", "0902", "0905", "0907"],
         "possuiGerador": true,
         "geradorAutomatizado": false,
-        "tipoBackupEnergia": null,
+        "tipoBackupEnergia": "Bateria",
         "coords": null,
         "keys": ["linha::LT2010", "chave::SF-1120KN-0719", "trafo::TF-1120KN-554"]
     },
@@ -450,9 +475,9 @@ const SEED = [
         "chaveFacaId": "SF-5910KN-0213",
         "trafoId": "TF-5910KN-032",
         "escavadeirasIds": null,
-        "possuiGerador": true,
-        "geradorAutomatizado": true,
-        "tipoBackupEnergia": null,
+        "possuiGerador": false,
+        "geradorAutomatizado": false,
+        "tipoBackupEnergia": "Bateria",
         "coords": null,
         "keys": ["linha::LT2010", "chave::SF-5910KN-0213", "trafo::TF-5910KN-032"]
     },
@@ -567,7 +592,17 @@ function setTheme(theme) {
         html.classList.add('dark');
     }
     localStorage.setItem('theme', theme);
-    document.getElementById('btn-theme').innerHTML = `<span class="hidden sm:inline">🌓</span><span class="text-xs sm:text-sm">${theme === 'light' ? 'Claro' : 'Escuro'}</span>`;
+    const iconSun = document.getElementById('icon-sun');
+    const iconMoon = document.getElementById('icon-moon');
+    if (iconSun && iconMoon) {
+        if (theme === 'light') {
+            iconSun.classList.add('hidden');
+            iconMoon.classList.remove('hidden');
+        } else {
+            iconSun.classList.remove('hidden');
+            iconMoon.classList.add('hidden');
+        }
+    }
     renderDiagram();
 }
 
@@ -576,24 +611,96 @@ function initTheme() {
     setTheme(t);
 }
 
-function applyColorVar(id, varName) {
-    const v = document.getElementById(id).value;
-    document.documentElement.style.setProperty('--' + varName, v);
-    localStorage.setItem('var:' + varName, v);
+// ================== PALETA DE CORES ==================
+const COLOR_THEMES = {
+    blue:   { primary: '#3b82f6', gradient: 'linear-gradient(135deg, #3b82f6, #6366f1)', gradLogo: 'linear-gradient(135deg, #3b82f6, #8b5cf6, #ec4899, #f59e0b, #10b981)' },
+    purple: { primary: '#8b5cf6', gradient: 'linear-gradient(135deg, #8b5cf6, #a855f7)', gradLogo: 'linear-gradient(135deg, #8b5cf6, #ec4899, #f59e0b, #10b981, #3b82f6)' },
+    green:  { primary: '#10b981', gradient: 'linear-gradient(135deg, #10b981, #059669)', gradLogo: 'linear-gradient(135deg, #10b981, #3b82f6, #8b5cf6, #ec4899, #f59e0b)' },
+    orange: { primary: '#f59e0b', gradient: 'linear-gradient(135deg, #f59e0b, #ea580c)', gradLogo: 'linear-gradient(135deg, #f59e0b, #10b981, #3b82f6, #8b5cf6, #ec4899)' },
+    pink:   { primary: '#ec4899', gradient: 'linear-gradient(135deg, #ec4899, #db2777)', gradLogo: 'linear-gradient(135deg, #ec4899, #f59e0b, #10b981, #3b82f6, #8b5cf6)' },
+    cyan:   { primary: '#06b6d4', gradient: 'linear-gradient(135deg, #06b6d4, #0891b2)', gradLogo: 'linear-gradient(135deg, #06b6d4, #10b981, #8b5cf6, #ec4899, #f59e0b)' },
+};
+
+function applyColorTheme(name) {
+    const theme = COLOR_THEMES[name] || COLOR_THEMES.blue;
+    const root = document.documentElement;
+    root.style.setProperty('--theme-primary', theme.primary);
+    root.style.setProperty('--theme-gradient', theme.gradient);
+    root.style.setProperty('--theme-logo', theme.gradLogo);
+    localStorage.setItem('color-theme', name);
+
+    document.querySelectorAll('.palette-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.theme === name);
+    });
+
+    document.querySelectorAll('.tab-btn.active').forEach(btn => {
+        btn.style.background = theme.gradient;
+    });
+
+    const logo = document.querySelector('.logo-box');
+    if (logo) logo.style.animation = 'none';
+    requestAnimationFrame(() => {
+        if (logo) logo.style.animation = '';
+    });
+
+    const logoStyle = document.querySelector('.logo-box');
+    if (logoStyle) logoStyle.style.setProperty('--logo-grad', theme.gradLogo);
 }
 
-function initColors() {
-    ['ok', 'warn', 'danger', 'dim'].forEach(v => {
-        const saved = localStorage.getItem('var:' + v);
-        if (saved) {
-            document.documentElement.style.setProperty('--' + v, saved);
-        }
-    });
-    const getVar = (v) => getComputedStyle(document.documentElement).getPropertyValue('--' + v).trim() || '#' + v;
-    document.getElementById('clr-ok').value = getVar('ok') === '#ok' ? '#16a34a' : getVar('ok');
-    document.getElementById('clr-warn').value = getVar('warn') === '#warn' ? '#f59e0b' : getVar('warn');
-    document.getElementById('clr-danger').value = getVar('danger') === '#danger' ? '#ef4444' : getVar('danger');
-    document.getElementById('clr-dim').value = getVar('dim') === '#dim' ? '#64748b' : getVar('dim');
+function initColorTheme() {
+    const saved = localStorage.getItem('color-theme') || 'blue';
+    applyColorTheme(saved);
+}
+
+// ================== RELÓGIO ==================
+function updateClock() {
+    const now = new Date();
+    const timeEl = document.getElementById('clock-time');
+    const dateEl = document.getElementById('clock-date');
+    if (timeEl) {
+        timeEl.textContent = now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    }
+    if (dateEl) {
+        dateEl.textContent = now.toLocaleDateString('pt-BR', { weekday: 'short', day: '2-digit', month: '2-digit' });
+    }
+}
+
+// ================== CLIMA (Open-Meteo - gratuito, sem API key) ==================
+const WEATHER_CODES = {
+    0: ['☀️', 'Céu limpo'], 1: ['🌤️', 'Quase limpo'], 2: ['⛅', 'Parcialmente nublado'],
+    3: ['☁️', 'Nublado'], 45: ['🌫️', 'Nevoeiro'], 48: ['🌫️', 'Nevoeiro gelado'],
+    51: ['🌦️', 'Garoa leve'], 53: ['🌦️', 'Garoa'], 55: ['🌧️', 'Garoa forte'],
+    61: ['🌧️', 'Chuva leve'], 63: ['🌧️', 'Chuva'], 65: ['🌧️', 'Chuva forte'],
+    71: ['🌨️', 'Neve leve'], 73: ['🌨️', 'Neve'], 75: ['❄️', 'Neve forte'],
+    80: ['🌦️', 'Pancadas leves'], 81: ['🌧️', 'Pancadas'], 82: ['⛈️', 'Pancadas fortes'],
+    95: ['⛈️', 'Tempestade'], 96: ['⛈️', 'Granizo'], 99: ['⛈️', 'Granizo forte']
+};
+
+async function fetchWeather() {
+    const iconEl = document.getElementById('weather-icon');
+    const tempEl = document.getElementById('weather-temp');
+    const descEl = document.getElementById('weather-desc');
+    if (!iconEl || !tempEl || !descEl) return;
+
+    try {
+        const pos = await new Promise((resolve, reject) => {
+            if (!navigator.geolocation) reject(new Error('Geolocalização não suportada'));
+            navigator.geolocation.getCurrentPosition(resolve, reject, { timeout: 8000 });
+        });
+        const { latitude: lat, longitude: lon } = pos.coords;
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true&timezone=auto`;
+        const res = await fetch(url);
+        const data = await res.json();
+        const cw = data.current_weather;
+        const code = WEATHER_CODES[cw.weathercode] || ['🌡️', 'Desconhecido'];
+        iconEl.textContent = code[0];
+        tempEl.textContent = `${Math.round(cw.temperature)}°C`;
+        descEl.textContent = code[1];
+    } catch {
+        iconEl.textContent = '🌤️';
+        tempEl.textContent = '--°C';
+        descEl.textContent = 'Indisponível';
+    }
 }
 
 // ================== UTILITÁRIOS ==================
@@ -624,6 +731,73 @@ function buildCatalog(data) {
     };
 }
 
+// ================== FIRESTORE SYNC ==================
+function refreshAll() {
+    SEED.forEach(a => { a.keys = buildKeys(a); });
+    const catalog = buildCatalog(SEED);
+    fillSelect('f-mina', catalog.minas, 'Mina');
+    fillSelect('f-tipo', catalog.tipos, 'Tipo');
+    fillSelect('f-trafo', catalog.trafos, 'Trafo');
+    fillSelect('f-linha', catalog.linhas, 'Linha');
+    fillSelect('q-linha', catalog.linhas, 'Linha');
+    fillSelect('q-trafo', catalog.trafos, 'Trafo');
+    fillSelect('q-chave', catalog.chaves, 'Chave');
+    renderChecklist('s-trafos', catalog.trafos, 's-trafo');
+    renderChecklist('s-chaves', catalog.chaves, 's-chave');
+    renderChecklist('s-linhas', catalog.linhas, 's-linha');
+    renderTipoFilterPills(catalog.tipos);
+    renderList(SEED);
+    renderDiagram();
+    updateStatusCards();
+}
+
+async function saveToFirestore(asset) {
+    if (!FIRESTORE_OK || !db) return;
+    try {
+        await db.collection('ativos').doc(asset.id).set(asset);
+    } catch (e) {
+        console.error('Erro ao salvar no Firestore:', e);
+    }
+}
+
+async function deleteFromFirestore(id) {
+    if (!FIRESTORE_OK || !db) return;
+    try {
+        await db.collection('ativos').doc(id).delete();
+    } catch (e) {
+        console.error('Erro ao deletar do Firestore:', e);
+    }
+}
+
+async function importToFirestore(assets) {
+    if (!FIRESTORE_OK || !db) return;
+    const batch = db.batch();
+    assets.forEach(a => {
+        const ref = db.collection('ativos').doc(a.id);
+        batch.set(ref, a);
+    });
+    try {
+        await batch.commit();
+    } catch (e) {
+        console.error('Erro ao importar para Firestore:', e);
+    }
+}
+
+function initFirestoreSync() {
+    if (!FIRESTORE_OK || !db) return;
+    db.collection('ativos').onSnapshot((snapshot) => {
+        SEED.length = 0;
+        snapshot.forEach(doc => {
+            const data = doc.data();
+            if (!data.keys) data.keys = buildKeys(data);
+            SEED.push(data);
+        });
+        refreshAll();
+    }, (error) => {
+        console.error('Erro na sincronização Firestore:', error);
+    });
+}
+
 function fillSelect(id, values, label = '') {
     const el = document.getElementById(id);
     if (!el) return;
@@ -644,7 +818,7 @@ function normalizeTipo(t) {
     const s = String(t).toLowerCase();
     if (s.includes('datacenter') || s.includes('data center')) return 'Data Center';
     if (s.includes('shelter')) return 'Shelter';
-    if (s.includes('cow')) return 'COW';
+    if (s.includes('skid')) return 'SKID';
     if (s.includes('poste')) return 'Poste';
     if (s.includes('torre')) return 'Torre';
     return t;
@@ -654,7 +828,7 @@ function getTypePillClass(tipo) {
     const t = tipo.toLowerCase();
     if (t.includes('torre')) return 'type-pill-torre';
     if (t.includes('poste')) return 'type-pill-poste';
-    if (t.includes('cow')) return 'type-pill-cow';
+    if (t.includes('skid')) return 'type-pill-skid';
     if (t.includes('shelter')) return 'type-pill-shelter';
     if (t.includes('data')) return 'type-pill-datacenter';
     return 'type-pill-torre';
@@ -662,9 +836,9 @@ function getTypePillClass(tipo) {
 
 // ================== IMAGENS ==================
 const IMG_MAP = {
-    'Data Center': { local: 'imagens telecom impact/data-center.png', key: 'img_dc' },
+    'Data Center': { local: 'imagens telecom impact/data center.png', key: 'img_dc' },
     'Shelter': { local: 'imagens telecom impact/shelter.png', key: 'img_sh' },
-    'COW': { local: 'imagens telecom impact/cow.png', key: 'img_cow' },
+    'SKID': { local: 'imagens telecom impact/skid.png', key: 'img_skid' },
     'Poste': { local: 'imagens telecom impact/poste.png', key: 'img_poste' },
     'Torre': { local: 'imagens telecom impact/torre.png', key: 'img_torre' }
 };
@@ -674,84 +848,6 @@ function getImgSrc(tipo) {
     if (!cfg) return '';
     const b64 = localStorage.getItem(cfg.key + ':b64');
     return b64 ? b64 : cfg.local;
-}
-
-function renderImgConfig() {
-    const box = document.getElementById('img-config');
-    if (!box) return;
-
-    box.innerHTML = Object.keys(IMG_MAP).map(tp => {
-        const cfg = IMG_MAP[tp];
-        const src = getImgSrc(tp);
-        const usingB64 = !!localStorage.getItem(cfg.key + ':b64');
-        return `
-        <div class="bg-slate-50 dark:bg-slate-800 rounded-lg p-4 border border-slate-200 dark:border-slate-700">
-            <div class="flex flex-col sm:flex-row gap-4 items-start">
-                <div class="thumb"><img id="prev-${cfg.key}" src="${src}" alt="${tp}"/></div>
-                <div class="flex-1 space-y-2 w-full">
-                    <div class="flex items-center gap-2">
-                        <span class="text-sm text-slate-600 dark:text-slate-400">Tipo:</span>
-                        <span class="type-pill ${getTypePillClass(tp)}">${tp}</span>
-                    </div>
-                    <div>
-                        <label class="block text-xs text-slate-500 dark:text-slate-400 mb-1">Arquivo local</label>
-                        <input id="local-${cfg.key}" placeholder="${cfg.local}" value="${cfg.local}" class="input-ui w-full text-sm" />
-                    </div>
-                    <div>
-                        <label class="block text-xs text-slate-500 dark:text-slate-400 mb-1">Embutir (Base64)</label>
-                        <input id="file-${cfg.key}" type="file" accept="image/*" class="text-sm" />
-                    </div>
-                    <div class="flex gap-2">
-                        <button class="btn-ui text-xs" data-act="save-local" data-key="${cfg.key}">Usar local</button>
-                        <button class="btn-ui text-xs" data-act="clear-b64" data-key="${cfg.key}">Remover embutido</button>
-                        <span class="text-xs ${usingB64 ? 'text-primary' : 'text-slate-400'}">${usingB64 ? 'Base64' : 'Local'}</span>
-                    </div>
-                </div>
-            </div>
-        </div>`;
-    }).join('');
-
-    // Eventos
-    box.querySelectorAll('input[type=file]').forEach(inp => {
-        inp.addEventListener('change', (ev) => {
-            const f = ev.target.files[0];
-            if (!f) return;
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                const b64 = e.target.result;
-                const key = ev.target.id.replace('file-', '');
-                localStorage.setItem(key + ':b64', b64);
-                document.getElementById('prev-' + key).src = b64;
-            };
-            reader.readAsDataURL(f);
-        });
-    });
-
-    box.querySelectorAll('button[data-act=save-local]').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-            e.preventDefault();
-            const key = e.target.getAttribute('data-key');
-            const val = document.getElementById('local-' + key).value.trim();
-            Object.keys(IMG_MAP).forEach(tp => {
-                if (IMG_MAP[tp].key === key) {
-                    IMG_MAP[tp].local = val || IMG_MAP[tp].local;
-                }
-            });
-            localStorage.removeItem(key + ':b64');
-            document.getElementById('prev-' + key).src = val || document.getElementById('prev-' + key).src;
-        });
-    });
-
-    box.querySelectorAll('button[data-act=clear-b64]').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-            e.preventDefault();
-            const key = e.target.getAttribute('data-key');
-            localStorage.removeItem(key + ':b64');
-            const imgEl = document.getElementById('prev-' + key);
-            const tp = Object.keys(IMG_MAP).find(t => IMG_MAP[t].key === key);
-            imgEl.src = IMG_MAP[tp].local;
-        });
-    });
 }
 
 // ================== RENDERIZAÇÃO ==================
@@ -822,8 +918,8 @@ function renderCard(a) {
                 const idx = SEED.findIndex(x => x.id === a.id);
                 if (idx >= 0) {
                     SEED.splice(idx, 1);
-                    renderList(SEED);
-                    renderDiagram();
+                    deleteFromFirestore(a.id);
+                    refreshAll();
                 }
             }
         });
@@ -1160,16 +1256,25 @@ function renderDiagram() {
         const lineColor = lineColors[colorIdx % lineColors.length];
 
         svg.appendChild(rect(pad, y0, w - 2 * pad, Math.max(70, groupH), isDark ? 'rgba(30, 41, 59, 0.5)' : 'rgba(241, 245, 249, 0.8)'));
-        svg.appendChild(text(pad + 10, y0 + 18, `Linha: ${lid}`, ''));
 
         const lineLabel = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
         lineLabel.setAttribute('x', pad + 8);
-        lineLabel.setAttribute('y', y0 + 2);
-        lineLabel.setAttribute('width', 8);
-        lineLabel.setAttribute('height', 16);
+        lineLabel.setAttribute('y', y0 + 6);
+        lineLabel.setAttribute('width', 120);
+        lineLabel.setAttribute('height', 22);
         lineLabel.setAttribute('fill', lineColor);
-        lineLabel.setAttribute('rx', 2);
+        lineLabel.setAttribute('rx', 4);
+        lineLabel.setAttribute('opacity', '0.9');
         svg.appendChild(lineLabel);
+
+        const lineText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        lineText.setAttribute('x', pad + 14);
+        lineText.setAttribute('y', y0 + 21);
+        lineText.setAttribute('fill', '#ffffff');
+        lineText.setAttribute('font-size', '12');
+        lineText.setAttribute('font-weight', '600');
+        lineText.textContent = `Linha: ${lid}`;
+        svg.appendChild(lineText);
 
         assets.forEach((a, i) => {
             const r = 16;
@@ -1245,9 +1350,9 @@ function renderDiagram() {
             const cx = pad + 40 + gx * cellW;
             const cy = y0 + 45 + gy * cellH;
 
-            const temLT = a.linhaId && a.linhaId.trim() !== '';
-            const temSF = a.chaveFacaId && a.chaveFacaId.trim() !== '';
-            const temTF = a.trafoId && a.trafoId.trim() !== '';
+            const temLT = a.linhaId && String(a.linhaId).trim() !== '';
+            const temSF = a.chaveFacaId && String(a.chaveFacaId).trim() !== '';
+            const temTF = a.trafoId && String(a.trafoId).trim() !== '';
             const missing = [];
             if (!temLT) missing.push('LT');
             if (!temSF) missing.push('SF');
@@ -1362,21 +1467,8 @@ function saveForm(ev) {
         SEED.push(data);
     }
 
-    const catalog = buildCatalog(SEED);
-    fillSelect('f-mina', catalog.minas, 'Mina');
-    fillSelect('f-tipo', catalog.tipos, 'Tipo');
-    fillSelect('f-trafo', catalog.trafos, 'Trafo');
-    fillSelect('f-linha', catalog.linhas, 'Linha');
-    fillSelect('q-linha', catalog.linhas, 'Linha');
-    fillSelect('q-trafo', catalog.trafos, 'Trafo');
-    fillSelect('q-chave', catalog.chaves, 'Chave');
-
-    renderChecklist('s-trafos', catalog.trafos, 's-trafo');
-    renderChecklist('s-chaves', catalog.chaves, 's-chave');
-    renderChecklist('s-linhas', catalog.linhas, 's-linha');
-    renderTipoFilterPills(catalog.tipos);
-    renderList(SEED);
-    renderDiagram();
+    saveToFirestore(data);
+    refreshAll();
     closeForm();
 }
 
@@ -1407,21 +1499,8 @@ async function importJSON(file) {
         SEED.length = 0;
         arr.forEach(o => { if (!o.keys) o.keys = buildKeys(o); SEED.push(o); });
 
-        const catalog = buildCatalog(SEED);
-        fillSelect('f-mina', catalog.minas, 'Mina');
-        fillSelect('f-tipo', catalog.tipos, 'Tipo');
-        fillSelect('f-trafo', catalog.trafos, 'Trafo');
-        fillSelect('f-linha', catalog.linhas, 'Linha');
-        fillSelect('q-linha', catalog.linhas, 'Linha');
-        fillSelect('q-trafo', catalog.trafos, 'Trafo');
-        fillSelect('q-chave', catalog.chaves, 'Chave');
-
-        renderChecklist('s-trafos', catalog.trafos, 's-trafo');
-        renderChecklist('s-chaves', catalog.chaves, 's-chave');
-        renderChecklist('s-linhas', catalog.linhas, 's-linha');
-        renderTipoFilterPills(catalog.tipos);
-        renderList(SEED);
-        renderDiagram();
+        await importToFirestore(arr);
+        refreshAll();
         clearSimulation();
 
         alert('Importação concluída!');
@@ -1442,36 +1521,26 @@ function activateTab(tab) {
 
 // ================== INICIALIZAÇÃO ==================
 document.addEventListener('DOMContentLoaded', () => {
-    const catalog = buildCatalog(SEED);
-
-    // Atualiza total de ativos
-    const totalEl = document.getElementById('total-ativos');
-    if (totalEl) totalEl.textContent = SEED.length;
-
-    // Preenche selects
-    fillSelect('f-mina', catalog.minas, 'Mina');
-    fillSelect('f-tipo', catalog.tipos, 'Tipo');
-    fillSelect('f-trafo', catalog.trafos, 'Trafo');
-    fillSelect('f-linha', catalog.linhas, 'Linha');
-    fillSelect('q-linha', catalog.linhas, 'Linha');
-    fillSelect('q-trafo', catalog.trafos, 'Trafo');
-    fillSelect('q-chave', catalog.chaves, 'Chave');
-
-    // Simulação
-    renderChecklist('s-trafos', catalog.trafos, 's-trafo');
-    renderChecklist('s-chaves', catalog.chaves, 's-chave');
-    renderChecklist('s-linhas', catalog.linhas, 's-linha');
-    renderTipoFilterPills(catalog.tipos);
-    updateEnables();
-
-    // Renders iniciais - sempre reconstruir keys
+    // Inicializa com dados locais primeiro
     SEED.forEach(a => { a.keys = buildKeys(a); });
-    renderList(SEED);
-    renderDiagram();
-    updateStatusCards();
+    refreshAll();
+    updateEnables();
     refreshRoleUI();
     initTheme();
-    initColors();
+    initColorTheme();
+    updateClock();
+    setInterval(updateClock, 1000);
+    fetchWeather();
+
+    // Sincroniza com Firestore (substitui dados locais em tempo real)
+    if (FIRESTORE_OK) {
+        initFirestoreSync();
+    }
+
+    // Paleta de cores
+    document.querySelectorAll('.palette-btn').forEach(btn => {
+        btn.addEventListener('click', () => applyColorTheme(btn.dataset.theme));
+    });
 
     // Eventos Tabs
     document.querySelectorAll('.tab-btn').forEach(btn => {
@@ -1582,18 +1651,9 @@ document.addEventListener('DOMContentLoaded', () => {
         else if (type === 'linha') newAsset.keys = [`linha::${id}`];
 
         SEED.push(newAsset);
+        saveToFirestore(newAsset);
 
-        // Atualizar interface
-        const catalog = buildCatalog(SEED);
-        renderChecklist('s-trafos', catalog.trafos, 's-trafo');
-        renderChecklist('s-chaves', catalog.chaves, 's-chave');
-        renderChecklist('s-linhas', catalog.linhas, 's-linha');
-        fillSelect('f-trafo', catalog.trafos, 'Trafo');
-        fillSelect('f-linha', catalog.linhas, 'Linha');
-        renderList(SEED);
-        renderDiagram();
-        updateStatusCards();
-
+        refreshAll();
         document.getElementById('add-item-id').value = '';
         alert(`${type.toUpperCase()} "${id}" adicionado com sucesso!`);
     });
@@ -1606,7 +1666,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const trafos = novoValor.split(',').map(t => t.trim()).filter(Boolean);
             trafos.forEach(t => {
                 if (!SEED.some(a => a.trafoId === t)) {
-                    SEED.push({
+                    const newAsset = {
                         id: `ATV-${String(SEED.length + 1).padStart(3, '0')}`,
                         tipoAtivo: 'Torre',
                         nomeAtivo: `Novo Trafo`,
@@ -1624,18 +1684,12 @@ document.addEventListener('DOMContentLoaded', () => {
                         tipoBackupEnergia: null,
                         coords: null,
                         keys: [`trafo::${t}`]
-                    });
+                    };
+                    SEED.push(newAsset);
+                    saveToFirestore(newAsset);
                 }
             });
-            const catalog = buildCatalog(SEED);
-            renderChecklist('s-trafos', catalog.trafos, 's-trafo');
-            renderChecklist('s-chaves', catalog.chaves, 's-chave');
-            renderChecklist('s-linhas', catalog.linhas, 's-linha');
-            fillSelect('f-trafo', catalog.trafos, 'Trafo');
-            fillSelect('f-linha', catalog.linhas, 'Linha');
-            renderList(SEED);
-            renderDiagram();
-            updateStatusCards();
+            refreshAll();
         }
     });
 
@@ -1647,7 +1701,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const chaves = novoValor.split(',').map(c => c.trim()).filter(Boolean);
             chaves.forEach(c => {
                 if (!SEED.some(a => a.chaveFacaId === c)) {
-                    SEED.push({
+                    const newAsset = {
                         id: `ATV-${String(SEED.length + 1).padStart(3, '0')}`,
                         tipoAtivo: 'Torre',
                         nomeAtivo: `Nova Chave`,
@@ -1665,18 +1719,12 @@ document.addEventListener('DOMContentLoaded', () => {
                         tipoBackupEnergia: null,
                         coords: null,
                         keys: [`chave::${c}`]
-                    });
+                    };
+                    SEED.push(newAsset);
+                    saveToFirestore(newAsset);
                 }
             });
-            const catalog = buildCatalog(SEED);
-            renderChecklist('s-trafos', catalog.trafos, 's-trafo');
-            renderChecklist('s-chaves', catalog.chaves, 's-chave');
-            renderChecklist('s-linhas', catalog.linhas, 's-linha');
-            fillSelect('f-trafo', catalog.trafos, 'Trafo');
-            fillSelect('f-linha', catalog.linhas, 'Linha');
-            renderList(SEED);
-            renderDiagram();
-            updateStatusCards();
+            refreshAll();
         }
     });
 
@@ -1688,7 +1736,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const linhas = novoValor.split(',').map(l => l.trim()).filter(Boolean);
             linhas.forEach(l => {
                 if (!SEED.some(a => a.linhaId === l)) {
-                    SEED.push({
+                    const newAsset = {
                         id: `ATV-${String(SEED.length + 1).padStart(3, '0')}`,
                         tipoAtivo: 'Torre',
                         nomeAtivo: `Nova Linha`,
@@ -1706,18 +1754,12 @@ document.addEventListener('DOMContentLoaded', () => {
                         tipoBackupEnergia: null,
                         coords: null,
                         keys: [`linha::${l}`]
-                    });
+                    };
+                    SEED.push(newAsset);
+                    saveToFirestore(newAsset);
                 }
             });
-            const catalog = buildCatalog(SEED);
-            renderChecklist('s-trafos', catalog.trafos, 's-trafo');
-            renderChecklist('s-chaves', catalog.chaves, 's-chave');
-            renderChecklist('s-linhas', catalog.linhas, 's-linha');
-            fillSelect('f-trafo', catalog.trafos, 'Trafo');
-            fillSelect('f-linha', catalog.linhas, 'Linha');
-            renderList(SEED);
-            renderDiagram();
-            updateStatusCards();
+            refreshAll();
         }
     });
 
@@ -1732,14 +1774,12 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // Settings Modal
+    const modalSettings = document.getElementById('modal-settings');
     document.getElementById('btn-settings').addEventListener('click', () => {
-        renderImgConfig();
-        initColors();
-        document.getElementById('modal-settings').classList.remove('hidden');
+        modalSettings.classList.toggle('hidden');
     });
-    document.getElementById('settings-close').addEventListener('click', () => {
-        document.getElementById('modal-settings').classList.add('hidden');
-    });
+    document.getElementById('settings-close').addEventListener('click', () => modalSettings.classList.add('hidden'));
+    modalSettings.addEventListener('click', (e) => { if (e.target === modalSettings) modalSettings.classList.add('hidden'); });
 
     // Theme
     document.getElementById('btn-theme').addEventListener('click', () => {
@@ -1785,16 +1825,6 @@ document.addEventListener('DOMContentLoaded', () => {
             return !temLT || !temSF || !temTF;
         });
         renderList(filtrados);
-    });
-
-    // Colors
-    document.getElementById('clr-ok').addEventListener('input', () => applyColorVar('clr-ok', 'ok'));
-    document.getElementById('clr-warn').addEventListener('input', () => applyColorVar('clr-warn', 'warn'));
-    document.getElementById('clr-danger').addEventListener('input', () => applyColorVar('clr-danger', 'danger'));
-    document.getElementById('clr-dim').addEventListener('input', () => applyColorVar('clr-dim', 'dim'));
-    document.getElementById('btn-reset-colors').addEventListener('click', () => {
-        ['ok', 'warn', 'danger', 'dim'].forEach(v => localStorage.removeItem('var:' + v));
-        location.reload();
     });
 
     // Export/Import
