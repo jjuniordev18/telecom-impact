@@ -61,7 +61,7 @@ Depois no Netlify: **Add new site > Import an existing project > GitHub** e sele
 
 ## Admin
 
-Clique "Entrar como admin" e use a senha: `admin#2026!`
+Clique "Entrar como admin" e use a senha: `admin----`
 
 ## Changelog v5
 
